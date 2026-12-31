@@ -52,7 +52,8 @@ def probe():
                 events = {h["eventName"]: h["trustStatus"] for h in info["hooks"] if h["source"] == "user"}
                 print(events, "errors", len(info["errors"]))
                 result = rpc("skills/list", {"cwds": [str(project)], "forceReload": True}, 3)["data"][0]
-                found = [s["name"] for s in result["skills"] if s["name"] == "context-keeper" and s["enabled"]]
+                found = [s["name"] for s in result["skills"] if s["name"] == "context-keeper" and s["enabled"]
+                         and Path(s["path"]).resolve() == (skill / "SKILL.md").resolve()]
                 print("skill", found)
                 assert found and len(events) == 6 and not info["errors"]
             finally:

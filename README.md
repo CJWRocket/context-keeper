@@ -4,6 +4,8 @@
 
 [宿主能力与技术选择](references/research.md) · [录入协议](references/records.md) · [交接样例](references/handoff.md) · [验证报告](references/testing.md)
 
+本项目采用 [MIT 许可证](LICENSE)。
+
 ## 先试用
 
 使用 PowerShell 7 和 Python 3.11 以上版本，只需标准库。自动识别 Git 工程需要 Git。在本目录执行以下命令。演示脚本使用临时记忆库，运行 CSV 测试，写入 A、B、C 和禁令，将 B 修订为 D，输出交接文档。
@@ -27,7 +29,7 @@ $dest = Join-Path $parent 'context-keeper'
 if (Test-Path -LiteralPath $dest) { throw '目录已存在，请先核对本地修改' }
 New-Item -ItemType Directory -Force -Path $parent | Out-Null
 New-Item -ItemType Directory -Path $dest | Out-Null
-foreach ($item in 'SKILL.md','README.md','agents','assets','references','scripts','tests') {
+foreach ($item in 'SKILL.md','README.md','LICENSE','agents','assets','references','scripts','tests') {
     Copy-Item -LiteralPath (Join-Path $src $item) -Destination $dest -Recurse
 }
 $ck = Join-Path $dest 'scripts\ck.py'
