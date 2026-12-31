@@ -1,0 +1,13 @@
+{
+  "task": "export",
+  "base": 0,
+  "items": [
+    {"kind":"goal","id":"goal","text":"为本地报表工具增加批量导出","accept":"每个选中的报表都能生成指定格式，空选择有提示","source":"user"},
+    {"kind":"architecture","id":"layout","text":"exporter.py 提供 render(rows)，cli.py 处理命令行参数","source":"verified"},
+    {"kind":"environment","id":"runtime","text":"Windows，Python 3.12，标准库 unittest","source":"verified"},
+    {"kind":"requirement","id":"formatA","text":"A · 导出 CSV","source":"user","state":"done","check":"passed","command":"py -3 -m unittest test_export.TestExport.test_csv","result":"1 test OK","proof":"test_export.py 的 test_csv","files":["exporter.py","test_export.py"]},
+    {"kind":"requirement","id":"formatB","text":"B · 导出 XML","source":"user"},
+    {"kind":"requirement","id":"emptyC","text":"C · 空选择提示","source":"user","depends":["formatB"]},
+    {"kind":"ban","id":"offline","text":"禁止上传报表或联网处理","source":"user"}
+  ]
+}

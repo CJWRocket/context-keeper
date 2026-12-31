@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Keeper · 项目记忆"
+  short_description: "按工程保存需求、决策和验证证据，恢复上次进度并生成交接文档"
+  default_prompt: "使用 $context-keeper 恢复本工程上次进度，核对文件和验证状态后继续。"

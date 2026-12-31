@@ -1,0 +1,11 @@
+{
+  "task": "export",
+  "base": 1,
+  "items": [
+    {"kind":"requirement","id":"formatB","text":"D · 导出 JSON，保留中文","reason":"用户将第二种格式改为 JSON","source":"user","state":"done","check":"pending","files":["json_writer.py","test_json.py"]},
+    {"kind":"decision","id":"encoding","text":"JSON 使用 ensure_ascii=False","source":"verified","reason":"保留中文原文","until":"接收方只支持 ASCII 时复核"},
+    {"kind":"rejected","id":"service","text":"远端转换服务","source":"user","reason":"与离线限制冲突"},
+    {"kind":"work","id":"cli","text":"将 JSON 接入 cli.py 并验证逐份批量导出","source":"verified","depends":["formatB"],"files":["cli.py"]},
+    {"kind":"checkpoint","id":"now","text":"已修改 json_writer.py，尚未验证 D。命令行仍只调用 CSV","source":"verified","files":["json_writer.py","test_json.py","cli.py"],"next":"先运行 JSON 用例，确认通过后实现 C，再接入命令行并测试批量导出","verify":"py -3 -m unittest test_json，再执行 py -3 -m unittest discover"}
+  ]
+}

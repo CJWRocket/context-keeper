@@ -1,0 +1,18 @@
+# Local Python environments and generated artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.zip
+
+# Local context stores, private configuration and runtime logs
+.context-keeper/
+.context/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.jsonl
+*.log
+*.tmp
