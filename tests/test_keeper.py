@@ -90,6 +90,61 @@ class Keeper(unittest.TestCase):
         self.cmd("capture", data=batch(2, entry("formatA", "requirement", "新版 CSV", reason="用户澄清")))
         self.assertNotIn("test_csv", self.cmd("show", "--id", "formatA"))
 
+    def test_verify_then_revise_acceptance(self):
+        self.start()
+        test = subprocess.run([sys.executable, "-B", "-m", "unittest", "test_json"],
+                              cwd=self.work, env=self.env, capture_output=True, check=True)
+        verified = dict(id="formatB", kind="requirement", source="verified", check="passed",
+                        command="py -3 -m unittest test_json", result=test.stderr.decode().strip(),
+                        proof="test_json.py", files=["json_writer.py", "test_json.py"])
+        self.cmd("capture", data=batch(2, verified))
+        current = self.cmd("show", "--id", "formatB")
+        self.assertIn("来源：用户", current)
+        self.assertIn("更新：已核实", current)
+        self.assertIn("已通过", current)
+        self.cmd("capture", data=batch(3, dict(id="goal", kind="goal", source="user",
+                                                accept="中文文件名必须保留", reason="用户补充验收条件")))
+        document = Path(self.cmd("handoff")).read_text(encoding="utf-8")
+        self.assertIn("中文文件名必须保留", document)
+        self.assertIn("每个选中的报表", document)
+        self.assertIn("用户补充验收条件", document)
+
+    def test_blocked_brief(self):
+        self.start()
+        self.cmd("capture", data=batch(2, entry("unsure", "question", "编码范围待确认"),
+                                       entry("prior", "question", "已解决问题", resolved=True),
+                                       entry("part1", "work", "导出明细", depends=["part2"]),
+                                       entry("part2", "work", "读取明细", depends=["part1"])))
+        packet = self.cmd("brief", "formatB", "--base", 3)
+        self.assertIn("编码范围待确认", packet)
+        self.assertNotIn("已解决问题", packet)
+        self.assertIn("循环", self.cmd("brief", "part1", "--base", 3, fail=True))
+
+    def test_redacted_evidence_and_error(self):
+        self.start()
+        item = dict(id="formatB", kind="requirement", source="verified", check="passed",
+                    command="py -3 -m unittest test_json", result="token=TEST_VALUE")
+        result = json.loads(self.cmd("capture", data=batch(2, item)))
+        self.assertIn("formatB", result["pending"])
+        item["result"] = "OK"
+        self.cmd("capture", data=batch(result["rev"], item))
+        self.cmd("capture", data=batch(result["rev"] + 1, dict(id="formatB", kind="requirement",
+                                                               source="verified", error="运行异常")))
+        current = self.cmd("show", "--id", "formatB")
+        self.assertIn("运行异常", current)
+        self.assertNotIn("已通过", current)
+
+    def test_handoff_write_failure(self):
+        self.start()
+        file = Path(self.cmd("handoff"))
+        previous = file.read_bytes()
+        self.cmd("capture", data=batch(2, entry("open", "question", "等待复查")))
+        file.with_suffix(".tmp").mkdir()
+        self.cmd("handoff", fail=True)
+        self.assertEqual(file.read_bytes(), previous)
+        self.assertIn("等待复查", self.cmd("restore"))
+        self.assertIn("ok", self.cmd("validate"))
+
     def test_parallel_cas_and_duplicate(self):
         self.start()
         def write(i):

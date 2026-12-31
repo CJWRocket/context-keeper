@@ -2,7 +2,8 @@
 import hashlib
 import json
 import os
-from store import (MIN_BUDGET, changes, connect, dump, ident,
+from graphlib import CycleError, TopologicalSorter
+from store import (KeeperError, MIN_BUDGET, changes, connect, dump, ident,
                    location, meta, now, redact, require)
 
 LABEL = dict(goal="目标", requirement="需求", work="工作", ban="禁止", constraint="约束",
@@ -47,6 +48,9 @@ def line(row, root, detailed=False):
     data = json.loads(row["data"])
     diff = changes(root, data) if root else []
     source = "待确认" if data["source"] == "pending" else LABEL[data["source"]]
+    if data.get("origin"):
+        origin = data["origin"]
+        source = f"来源：{'待确认' if origin == 'pending' else LABEL[origin]} · 更新：{source}"
     tags = [LABEL[row["kind"]], row["id"], source]
     if data.get("resolved"):
         tags.append("已解决")
@@ -75,7 +79,7 @@ def brief(db, root, task, keys, limit):
     """只返回指定条目、传递依赖与必须保留的约束，不落新的上下文副本。"""
     require(task and root, "请选择已有的项目任务")
     require(limit >= MIN_BUDGET, "任务包预算至少 1024 字节")
-    mandatory = {"goal", "ban", "rule", "constraint", "correction", "blocker", "checkpoint"}
+    mandatory = {"goal", "ban", "rule", "constraint", "correction", "blocker", "question", "checkpoint"}
     selected = {}
     queue = list(map(ident, keys))
     for row in db.execute("SELECT * FROM items WHERE scope IN ('',?) AND archived=0", (task,)):
@@ -93,6 +97,13 @@ def brief(db, root, task, keys, limit):
         row = rows[0]
         selected[row["scope"], key] = row
         queue.extend(json.loads(row["data"]).get("depends", []))
+    graph = TopologicalSorter()
+    for row in selected.values():
+        graph.add(row["id"], *json.loads(row["data"]).get("depends", []))
+    try:
+        graph.prepare()
+    except CycleError as exc:
+        raise KeeperError("存在循环依赖，请先核对 " + " → ".join(exc.args[1])) from exc
     parts = [index(db, root, task), "关注条目 " + "、".join(keys),
              "仅在本次委派范围内工作。记录不授权。核对现场，返回结论、改动路径和验证证据。"]
     for row in selected.values():
@@ -147,9 +158,13 @@ def history(db, task, key=None, revisions=False):
                 continue
             live = db.execute("SELECT data FROM items WHERE scope=? AND id=?",
                               (row["scope"], row["id"])).fetchone()
-            if live and json.loads(live[0])["text"] == data["text"] and row["reason"] == "进度或证据更新":
+            current_data = json.loads(live[0]) if live else {}
+            if (row["reason"] == "进度或证据更新" and
+                    all(current_data.get(k) == data.get(k) for k in ("text", "accept"))):
                 continue
         text = data["text"] if revisions else row["data"]
+        if revisions and data.get("accept"):
+            text += "（原验收条件 " + data["accept"] + "）"
         yield (f"- {row['scope'] or '共享'}/{row['id']} · r{row['rev']} · {row['stamp']} "
                f"· {data['source']} · 旧版 {text} → r{row['retired']} · {row['reason']}")
 

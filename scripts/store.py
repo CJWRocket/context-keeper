@@ -215,8 +215,17 @@ def prepare(root, old, patch):
     item = old | patch
     require(item.get("text"), "缺少 text")
     require(not old or old["kind"] == kind, "不能改变记录种类，请使用独立 ID")
-    if old and old["text"] != item["text"]:
-        require(patch.get("reason"), "修订正文需要提供替代原因 reason")
+    revised = any(old.get(key) != item.get(key) for key in ("text", "accept"))
+    if old and revised:
+        require(patch.get("reason"), "修订正文或验收条件需要提供替代原因 reason")
+        item.pop("origin", None)
+    elif old and kind in {"requirement", "goal", "work"}:
+        # A later test run changes the status source, not the origin of the requirement.
+        origin = old.get("origin", old["source"])
+        if origin != item["source"]:
+            item["origin"] = origin
+        else:
+            item.pop("origin", None)
     if kind == "goal":
         require(item["id"] == "goal" and item.get("accept"), "目标需 id=goal 和验收条件 accept")
     if kind == "checkpoint":
@@ -236,14 +245,15 @@ def prepare(root, old, patch):
     if "resolved" in item:
         require(kind in ("question", "blocker"), "仅问题或阻塞可标记 resolved")
     changed = any(item.get(k) != old.get(k) for k in ("hashes", "text", "accept", "state", "depends"))
-    if changed or patch.keys() & {"check", "command", "result"}:
+    if changed or patch.keys() & {"check", "command", "result"} or patch.get("error"):
         for key in ("command", "result", "proof", "error"):
             if key not in patch:
                 item.pop(key, None)
         if "check" in item:
             item["check"] = patch.get("check", "pending")
     if item.get("check") == "passed":
-        if not (item.get("command") and item.get("result")) or changes(root, item):
+        usable = all(item.get(key, "").replace("[已脱敏]", "").strip() for key in ("command", "result"))
+        if not usable or item.get("error") or changes(root, item):
             item["check"] = "pending"
         else:
             require(item.get("state", "done") == "done", "未完成实现不能标为通过")
