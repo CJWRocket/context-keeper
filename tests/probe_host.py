@@ -57,7 +57,6 @@ def probe():
                 print("skill", found)
                 assert found and len(events) == 6 and not info["errors"]
             finally:
-
                 proc.stdin.close()
                 proc.stdout.read()
                 proc.wait(timeout=8)

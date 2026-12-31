@@ -37,8 +37,10 @@ def index(db, root, task):
         return f"# 全局记忆 · rev={info['rev']}"
     count = db.execute("SELECT count(*) FROM items WHERE kind='goal'").fetchone()[0]
     note = f"（共 {count} 项，list 核对歧义）" if count > 1 else ""
+    if not task and count:
+        note = "，请用 list 查看任务，再用 switch 选择活动任务"
     return (f"# {root.name} · {location(root).name[:16]} · rev={info['rev']}\n\n"
-            f"目录 `{root}`  \n任务 {task or '尚未创建'}{note} · 活动 {info['active'] or '无'}")
+            f"目录 `{root}`  \n任务 {task or ('未选择' if count else '尚未创建')}{note} · 活动 {info['active'] or '无'}")
 
 
 def line(row, root, detailed=False):

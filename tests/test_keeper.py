@@ -164,6 +164,70 @@ with connect(Path.cwd(),write=True) as db:
         (self.temp / ".git").mkdir()
         self.assertIn(str(self.work), self.cmd("restore"))
 
+    def test_directory_identity(self):
+        self.start()
+        moved = self.temp / "new-name"
+        self.work.rename(moved)
+        self.cmd("restore", cwd=moved, fail=True)
+        self.work.mkdir()
+        for action in ("init", "restore"):
+            self.assertIn("目录身份", self.cmd(action, fail=True))
+        self.cmd("init", cwd=moved)
+        self.assertNotIn("报表", self.cmd("restore", cwd=moved))
+
+    def test_linked_worktree(self):
+        self.start()
+        linked = self.temp / "linked"
+        def git(*args):
+            subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                            "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={self.temp / 'no-hooks'}",
+                            *args], cwd=self.work, check=True, capture_output=True)
+        git("init", "-q")
+        git("commit", "--allow-empty", "-m", "test")
+        git("worktree", "add", "--detach", str(linked))
+        child = linked / "src"
+        child.mkdir()
+        self.cmd("init", cwd=child)
+        self.assertNotIn("报表", self.cmd("restore", cwd=linked))
+        self.assertIn("报表", self.cmd("restore"))
+
+    def test_forget_task_order_and_scope(self):
+        self.start()
+        self.cmd("capture", data=batch(2, entry("goal", "goal", "临时任务", accept="测试"),
+                                        entry("part", "work", "仅供测试"), task="temp"))
+        self.cmd("switch", "temp", "--base", 3)
+        self.cmd("forget", "goal", "--base", 4, fail=True)
+        self.assertIn("仅供测试", self.cmd("restore"))
+        self.cmd("forget", "part", "goal", "--base", 4)
+        self.assertNotIn("临时任务", self.cmd("list"))
+        self.assertIn("switch", self.cmd("restore"))
+        self.cmd("forget", "layout", "--base", 5, fail=True)
+        self.assertIn("exporter.py", self.cmd("--task", "export", "show", "--id", "layout"))
+
+    def test_shared_dependencies(self):
+        self.start()
+        self.cmd("capture", data=batch(2, entry("goal", "goal", "集成测试", accept="离线运行"),
+                                        entry("run", "work", "执行测试", depends=["runtime"]), task="qa"))
+        self.assertIn("qa/run", self.cmd("forget", "--shared", "runtime", "--base", 3, fail=True))
+        self.assertIn("Python 3.12", self.cmd("--task", "qa", "brief", "run", "--base", 3))
+        self.cmd("capture", data=batch(3, dict(kind="work", id="run", depends=[], source="user"), task="qa"))
+        self.cmd("forget", "--shared", "runtime", "--base", 4)
+        self.assertNotIn("Python 3.12", self.cmd("restore"))
+
+    def test_credentials_in_chinese(self):
+        self.start()
+        marker = "CK_FAKE_CREDENTIAL_10001"
+        note = "\n".join(prefix + marker for prefix in
+                         ["登录密码为", "服务密钥：", "访问令牌是", "测试API Key=", "新口令: ",
+                          "认证Header Authorization: Bearer ", "此处使用sk-"])
+        self.cmd("capture", data=batch(2, entry("secret_case", "work", note)))
+        self.cmd("capture", data=batch(3, entry("secret_case", "work", "已修订", reason=note)))
+        self.cmd("handoff")
+        self.assertNotIn(marker, self.cmd("history"))
+        for path in self.home.rglob("*"):
+            if path.is_file():
+                self.assertNotIn(marker.encode(), path.read_bytes(), path)
+
     def test_redaction_and_forget(self):
         self.start()
         sentinel = "SYNTHETIC_SECRET_000005"

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="129" height="26" viewBox="0 0 129 26">
+ <title>Codex Skill</title>
+ <rect width="129" height="26" rx="5" fill="#303949"/>
+ <path d="M74 0h50q5 0 5 5v16q0 5 -5 5h-50Z" fill="#167565"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" transform="translate(7 4)"><path d="m3 4 5 5-5 5m7 0h5"/></g>
+ <g font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="12.5" fill="white" text-anchor="middle"><text x="49" y="17.3">Codex</text><text x="101.5" y="17.3">Skill</text></g>
+</svg>

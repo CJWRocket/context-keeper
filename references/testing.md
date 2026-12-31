@@ -16,7 +16,7 @@ py -3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .
 
 ## 自动测试
 
-12/12 通过。每次调用命令都启动新进程，CK_HOME 指向临时目录。PowerShell 另测了使用指南的中文标准输入、任务包、compact 和 validate。
+17 项测试全部通过，未跳过任何用例。每次调用命令都启动新进程，CK_HOME 指向临时目录。PowerShell 另测了使用指南的中文标准输入、任务包、compact 和 validate。
 
 | 测试 | 核对结果 |
 | --- | --- |
@@ -27,6 +27,11 @@ py -3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .
 | isolation_git_tasks_and_global | Git 子目录、显式独立子根、非 Git、任务切换、全局偏好与项目交接相互隔离 |
 | drives | C 和 D 盘同名临时工程互相隔离。单盘环境会跳过 |
 | empty_marker | 无效空 .git 祖先不会导致误合并 |
+| directory_identity | 工程改名后不会自动继承原位置的记忆。在原路径新建不同目录，初始化和恢复均拒绝合并 |
+| linked_worktree | 通过真实 Git worktree 的子目录识别工作树根，主工作树与关联工作树的记录相互隔离 |
+| forget_task_order_and_scope | 部分删除目标时回滚，整项删除与键顺序无关。未选择任务时不会误删项目共享记录 |
+| shared_dependencies | 删除共享记录前检查非活动任务的引用。清除依赖后才可删除 |
+| credentials_in_chinese | 中文与凭据字段相连时，正文、修订原因、历史和交接中均未检出合成凭据 |
 | redaction_and_forget | 逐文件检查合成敏感标记。修订、归档、删除、再压缩和重导出后没有被删除的标记 |
 | hooks | 六种事件模拟 stdin，另在 Windows 执行生成命令。保留现场差异，不采集助手回答，不覆盖基线 |
 | brief | 选中项和传递依赖存在，无关条目排除。缺依赖、预算不足、版本冲突均报错，未另建上下文文件 |

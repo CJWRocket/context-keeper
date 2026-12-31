@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="26" viewBox="0 0 148 26">
+ <title>Storage SQLite</title>
+ <rect width="148" height="26" rx="5" fill="#303949"/>
+ <path d="M80 0h63q5 0 5 5v16q0 5 -5 5h-63Z" fill="#6744b9"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" transform="translate(7 4)"><ellipse cx="9" cy="4.5" rx="6" ry="2.5"/><path d="M3 4.5v9c0 3.3 12 3.3 12 0v-9M3 9c0 3.3 12 3.3 12 0"/></g>
+ <g font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="12.5" fill="white" text-anchor="middle"><text x="52" y="17.3">Storage</text><text x="114" y="17.3">SQLite</text></g>
+</svg>

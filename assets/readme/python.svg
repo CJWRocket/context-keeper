@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="26" viewBox="0 0 142 26">
+ <title>Python 3.11+</title>
+ <rect width="142" height="26" rx="5" fill="#303949"/>
+ <path d="M78 0h59q5 0 5 5v16q0 5 -5 5h-59Z" fill="#255fa2"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" transform="translate(7 4)"><path d="m6 4-4 5 4 5m6-10 4 5-4 5M10 2 8 16"/></g>
+ <g font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="12.5" fill="white" text-anchor="middle"><text x="51" y="17.3">Python</text><text x="110" y="17.3">3.11+</text></g>
+</svg>

@@ -46,13 +46,13 @@ def dump(data):
 
 # Deliberately drop the rest of a line containing a credential assignment.
 KEY = re.compile(
-    r"""(?ix)(?:\b|[_-])(?:[a-z0-9]+[_-])*(?:pass(?:word|wd)?|pwd|secret|"""
+    r"""(?ix)(?<![a-z0-9])(?:[a-z0-9]+[_-])*(?:pass(?:word|wd)?|pwd|secret|"""
     r"""(?:api|access|private|secret)[ _-]?key|(?:access|refresh|auth|id)?[ _-]?token|"""
     r"""authorization|(?:set-)?cookie|client[_-]?secret|sessionid|bearer|密码|密钥|令牌|口令)"""
-    r"""['"]?(?:\s*[:=：]|\s+|是|为)[^\r\n]*"""
+    r"""['"]?(?:[ \t]*[:=：][ \t]*(?:\r?\n[ \t]*)?|[ \t]+|是|为)[^\r\n]*"""
 )
 VALUE = re.compile(
-    r"(?i)\b(?:sk-[\w-]{8,}|gh[pousr]_[\w-]{8,}|github_pat_[\w-]+|AKIA[A-Z0-9]{16}|"
+    r"(?i)(?<![a-z0-9])(?:sk-[\w-]{8,}|gh[pousr]_[\w-]{8,}|github_pat_[\w-]+|AKIA[A-Z0-9]{16}|"
     r"xox[baprs]-[\w-]+|eyJ[\w-]+\.[\w-]+\.[\w-]+)|(?<=://)[^/\s]+:[^/\s]+@"
 )
 PEM = re.compile(r"(?is)-----BEGIN [^-]*PRIVATE KEY-----.*?(?:-----END [^-]*PRIVATE KEY-----|\Z)")

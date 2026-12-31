@@ -5,7 +5,7 @@ description: 在本地按工程保存、修订、恢复或遗忘长期任务记�
 
 # Context Keeper
 
-使用本 Skill 目录下的 `scripts/ck.py`。在目标工程运行 `py -3 -I "<脚本绝对路径>" restore`（非 Windows 用 Python 3.11+）。下文只列脚本后的参数。用中文简记，保留原始标识符、路径和命令。安装、排错见 [使用指南](README.md)。
+使用本 Skill 目录下的 `scripts/ck.py`。在目标工程运行 `py -3 -I "<脚本绝对路径>" restore`（非 Windows 用 Python 3.11+）。下文只列脚本后的参数。用中文简记，保留原始标识符、路径和命令。安装、排错见 [使用指南](references/guide.md)。
 
 ## 恢复与接续
 

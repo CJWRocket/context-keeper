@@ -71,20 +71,24 @@ def discover(cwd):
 
 def forget(db, root, args, task, version):
     scope = "" if args.shared else task
-    keys = list(dict.fromkeys(ident(k) for k in args.ids))
+    require(scope or args.shared or root is None, "未选择任务，项目共享记录需明确使用 --shared")
+    keys = {ident(k) for k in args.ids}
+    # Check the whole request against the same snapshot before deleting any row.
     for key in keys:
         row = db.execute("SELECT kind FROM items WHERE scope=? AND id=?", (scope, key)).fetchone()
         require(row, f"当前范围找不到 {key}，项目共享记录需 --shared")
         if row[0] == "goal":
             require(db.execute("SELECT count(*) FROM items WHERE scope=?", (scope,)).fetchone()[0] == len(keys),
                     "删除目标需同时指定该任务全部条目")
-        for table in ("history", "items"):
-            db.execute(f"DELETE FROM {table} WHERE scope=? AND id=?", (scope, key))
+    for row in db.execute("SELECT scope,id,data FROM items WHERE scope=? OR ?=''", (scope, scope)):
+        if row["scope"] == scope and row["id"] in keys:
+            continue
+        require(keys.isdisjoint(json.loads(row["data"]).get("depends", [])),
+                f"请先更新依赖项 {row['scope'] or '共享'}/{row['id']}")
+    for table in ("history", "items"):
+        db.executemany(f"DELETE FROM {table} WHERE scope=? AND id=?", [(scope, key) for key in keys])
     if "goal" in keys and scope and meta(db)["active"] == scope:
         db.execute("UPDATE meta SET active=''")
-    for row in db.execute("SELECT scope,id,data FROM items WHERE scope=?", (scope,)):
-        require(not set(keys).intersection(json.loads(row["data"]).get("depends", [])),
-                f"请先更新依赖项 {row['id']}")
     db.execute("DELETE FROM events")
     db.execute("UPDATE meta SET rev=?", (version,))
     for file in ("handoff.tmp", "handoff.md"):

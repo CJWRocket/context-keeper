@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 308" width="1120" height="308" role="img" aria-label="Context Keeper · 项目记忆、任务恢复与交接">
+<defs>
+ <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#0c1429"/><stop offset=".6" stop-color="#101b39"/><stop offset="1" stop-color="#081a2a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#2f78ba" stop-opacity=".7"/><stop offset="1" stop-color="#2f78ba" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".8" stop-color="white"/></linearGradient>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="94" height="46"><path d="M0 0L94 46M0 46L94 0" stroke="#709bca" stroke-width=".85" opacity=".27"/></pattern>
+ <mask id="m"><rect width="1120" height="308" fill="url(#fade)"/></mask>
+ <clipPath id="edge"><rect width="1120" height="308" rx="20"/></clipPath>
+ <linearGradient id="t0" x2=".85" y2=".8"><stop stop-color="#a892ff"/><stop offset=".56" stop-color="#7454d2"/><stop offset="1" stop-color="#4331a1"/></linearGradient>
+ <linearGradient id="s0"><stop stop-color="#4331a1"/><stop offset=".47" stop-color="#7454d2"/><stop offset=".53" stop-color="#4331a1"/><stop offset="1" stop-color="#251856"/></linearGradient>
+<linearGradient id="t1" x2=".85" y2=".8"><stop stop-color="#6ebaff"/><stop offset=".56" stop-color="#3878ee"/><stop offset="1" stop-color="#1342a8"/></linearGradient>
+ <linearGradient id="s1"><stop stop-color="#1342a8"/><stop offset=".47" stop-color="#3878ee"/><stop offset=".53" stop-color="#1342a8"/><stop offset="1" stop-color="#112758"/></linearGradient>
+<linearGradient id="t2" x2=".85" y2=".8"><stop stop-color="#85ffe4"/><stop offset=".56" stop-color="#1fcbb2"/><stop offset="1" stop-color="#0b9889"/></linearGradient>
+ <linearGradient id="s2"><stop stop-color="#0b9889"/><stop offset=".47" stop-color="#1fcbb2"/><stop offset=".53" stop-color="#0b9889"/><stop offset="1" stop-color="#05434f"/></linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+ <rect width="1120" height="308" fill="url(#bg)"/>
+ <ellipse cx="882" cy="155" rx="337" ry="253" fill="url(#glow)" opacity=".55"/>
+ <rect width="1120" height="308" fill="url(#grid)" mask="url(#m)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+ <path d="M604 32L678 68V98L784 150M1000 141L1063 110V70L1132 36" stroke="#53edce" opacity=".7"/>
+ <path d="M575 239L651 202L693 223L792 174M949 201L1045 248L1137 203" stroke="#8078fb"/>
+ <path d="M709 -8L809 41M1021 315L924 267M591 152L655 121L743 164" stroke="#489df3" opacity=".7"/>
+ </g>
+ <circle cx="604" cy="32" r="8" fill="#4eeec9" opacity=".18"/><circle cx="604" cy="32" r="3.4" fill="#80ffdb"/><circle cx="678" cy="98" r="8" fill="#4eeec9" opacity=".18"/><circle cx="678" cy="98" r="3.4" fill="#80ffdb"/><circle cx="1063" cy="70" r="8" fill="#4eeec9" opacity=".18"/><circle cx="1063" cy="70" r="3.4" fill="#80ffdb"/><circle cx="651" cy="202" r="8" fill="#9794ff" opacity=".18"/><circle cx="651" cy="202" r="3.4" fill="#b2b3ff"/><circle cx="1045" cy="248" r="8" fill="#9794ff" opacity=".18"/><circle cx="1045" cy="248" r="3.4" fill="#b2b3ff"/><circle cx="655" cy="121" r="8" fill="#9794ff" opacity=".18"/><circle cx="655" cy="121" r="3.4" fill="#b2b3ff"/><circle cx="924" cy="267" r="8" fill="#9794ff" opacity=".18"/><circle cx="924" cy="267" r="3.4" fill="#b2b3ff"/>
+ <g transform="translate(868 204)">
+ <path d="M-134 0V16Q-134 21 -126 24L-16 78 Q0 86 16 78L126 24Q134 20 134 16V0Z" fill="url(#s0)" stroke="#a892ff" stroke-width="1.4"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" fill="url(#t0)" stroke="#a892ff" stroke-width="2"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" transform="scale(.89 .86)" fill="none" stroke="white" opacity=".33"/>
+ <path d="M81 38l23 -11" stroke="#a892ff" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="-104" cy="27" r="2" fill="white"/><circle cx="-96" cy="31" r="2" fill="white" opacity=".75"/>
+ </g>
+<g transform="translate(868 149)">
+ <path d="M-134 0V16Q-134 21 -126 24L-16 78 Q0 86 16 78L126 24Q134 20 134 16V0Z" fill="url(#s1)" stroke="#6ebaff" stroke-width="1.4"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" fill="url(#t1)" stroke="#6ebaff" stroke-width="2"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" transform="scale(.89 .86)" fill="none" stroke="white" opacity=".33"/>
+ <path d="M81 38l23 -11" stroke="#6ebaff" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="-104" cy="27" r="2" fill="white"/><circle cx="-96" cy="31" r="2" fill="white" opacity=".75"/>
+ </g>
+<g transform="translate(868 94)">
+ <path d="M-134 0V16Q-134 21 -126 24L-16 78 Q0 86 16 78L126 24Q134 20 134 16V0Z" fill="url(#s2)" stroke="#85ffe4" stroke-width="1.4"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" fill="url(#t2)" stroke="#85ffe4" stroke-width="2"/>
+ <path d="M -126 -8 L -16 -62 Q 0 -70 16 -62 L 126 -8 Q 142 0 126 8 L 16 62 Q 0 70 -16 62 L -126 8 Q -142 0 -126 -8Z" transform="scale(.89 .86)" fill="none" stroke="white" opacity=".33"/>
+ <path d="M81 38l23 -11" stroke="#85ffe4" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="-104" cy="27" r="2" fill="white"/><circle cx="-96" cy="31" r="2" fill="white" opacity=".75"/>
+ </g>
+ <g transform="matrix(1 .49 -1 .49 871 94)">
+ <path d="M-27 -35Q-27 -42 -20 -42H20Q27 -42 27 -35 V39 L0 21L-27 39Z" fill="#063f4e" opacity=".8" transform="translate(4 4)"/>
+ <path d="M-27 -35Q-27 -42 -20 -42H20Q27 -42 27 -35 V39 L0 21L-27 39Z" fill="#f4fffb"/>
+ <path d="M-12 -9l9 9 16 -18" fill="none" stroke="#148672" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <path transform="translate(996 41) scale(1.24)" fill="#76f8db" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/><path transform="translate(1018 50) scale(0.5)" fill="white" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/><path transform="translate(722 77) scale(0.79)" fill="#bacdff" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/><path transform="translate(741 261) scale(0.93)" fill="#9fa2ff" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/><path transform="translate(1065 195) scale(0.58)" fill="#d1eaff" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+ <g font-family="Segoe UI,Arial,sans-serif">
+ <path d="M63 62l8 7 -8 7m15 0h11" fill="none" stroke="#63efd6" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="104" y="76" fill="#93fce5" font-weight="650" font-size="19" letter-spacing="4">CODEX SKILL</text>
+ <text x="57" y="171" font-weight="700" font-size="78" letter-spacing="-3.4" fill="#f5f9ff">Context <tspan fill="#69efd4">Keeper</tspan></text>
+ <text x="62" y="237" font-size="29" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#d3deef" letter-spacing="1">项目记忆、任务恢复与交接</text>
+ </g>
+</g>
+</svg>
